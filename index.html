@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FOOD & SNACK</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #fffaf0;
+        color: #333;
+      }
+
+      header {
+        background: linear-gradient(135deg, #e63946, #f3722c);
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        font-size: 2.5em;
+        font-weight: bold;
+        letter-spacing: 2px;
+        animation: fadeInDown 1s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        background: #ffb703;
+        padding: 12px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      nav button {
+        background: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 0 8px;
+        font-size: 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      nav button:hover {
+        background: #e63946;
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 40px 30px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .item {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        transform: scale(1);
+      }
+
+      .item:hover {
+        transform: scale(1.03);
+      }
+
+      .item h3 {
+        font-size: 20px;
+        color: #e63946;
+        margin-bottom: 10px;
+      }
+
+      .item p {
+        color: #555;
+      }
+
+      .reviews {
+        padding: 40px 30px;
+        background: #f1f1f1;
+        text-align: center;
+        animation: fadeIn 1.5s ease;
+      }
+
+      .reviews h2 {
+        margin-bottom: 20px;
+        font-size: 26px;
+        color: #333;
+      }
+
+      .review {
+        max-width: 600px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        font-style: italic;
+        color: #444;
+        position: relative;
+      }
+
+      .review::before {
+        content: "“";
+        font-size: 40px;
+        color: #e63946;
+        position: absolute;
+        top: 5px;
+        left: 15px;
+      }
+
+      footer {
+        background: #e63946;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>FOOD & SNACK</header>
+
+    <nav>
+      <button onclick="filterMenu('all')">All</button>
+      <button onclick="filterMenu('main')">Main Dishes</button>
+      <button onclick="filterMenu('snack')">Snacks</button>
+      <button onclick="filterMenu('drink')">Drinks</button>
+    </nav>
+
+    <section class="menu" id="menu">
+      <div class="item main">
+        <h3>Grilled Chicken</h3>
+        <p>Served with roasted veggies and herb rice</p>
+      </div>
+      <div class="item main">
+        <h3>Beef Burger</h3>
+        <p>Juicy beef patty, cheddar cheese, crispy fries</p>
+      </div>
+      <div class="item snack">
+        <h3>French Fries</h3>
+        <p>Golden, crispy fries with seasoning</p>
+      </div>
+      <div class="item snack">
+        <h3>Chicken Nuggets</h3>
+        <p>8pc crispy bites, served with 2 sauces</p>
+      </div>
+      <div class="item drink">
+        <h3>Fresh Lemonade</h3>
+        <p>Minty, chilled and refreshing</p>
+      </div>
+      <div class="item drink">
+        <h3>Iced Coffee</h3>
+        <p>Cold brewed coffee with milk and vanilla</p>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>What Our Customers Say</h2>
+      <div class="review">
+        "Absolutely delicious! The grilled chicken was perfectly cooked and
+        seasoned."
+      </div>
+      <div class="review">
+        "Best burger in town! Loved the fresh ingredients and fast service."
+      </div>
+      <div class="review">
+        "I always come here for snacks. The fries are just *chef’s kiss*"
+      </div>
+    </section>
+
+    <footer>&copy; 2025 FOOD & SNACK. All rights reserved.</footer>
+
+    <script>
+      function filterMenu(category) {
+        const items = document.querySelectorAll(".item");
+        items.forEach((item) => {
+          if (category === "all") {
+            item.style.display = "block";
+          } else {
+            if (item.classList.contains(category)) {
+              item.style.display = "block";
+            } else {
+              item.style.display = "none";
+            }
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
